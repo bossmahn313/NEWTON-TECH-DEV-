@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newton-Tech Dev</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Courier New', monospace;
+    }
+
+    body {
+      background: linear-gradient(135deg, #020024, #090979, #00d4ff);
+      color: #00ffff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* LOGIN SCREEN */
+    #login-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #0a0a0a 0%, #000 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    #login-screen input {
+      padding: 10px;
+      background: #111;
+      border: 1px solid #00ffff;
+      color: #00ffff;
+      margin-top: 10px;
+      text-align: center;
+      border-radius: 6px;
+    }
+    #login-screen button {
+      margin-top: 10px;
+      padding: 10px 25px;
+      background: #00ffff;
+      border: none;
+      color: #000;
+      cursor: pointer;
+      border-radius: 6px;
+      font-weight: bold;
+      box-shadow: 0 0 10px #00ffff;
+    }
+
+    header {
+      background: rgba(10, 10, 30, 0.8);
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #00ffff;
+      backdrop-filter: blur(5px);
+    }
+
+    header h1 {
+      color: #00ffff;
+      font-size: 1.3rem;
+      text-shadow: 0 0 10px #00ffff;
+    }
+
+    nav a {
+      color: #00ffff;
+      margin-left: 15px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #ff00ff;
+      text-shadow: 0 0 10px #ff00ff;
+    }
+
+    section {
+      padding: 40px 20px;
+      border-bottom: 1px solid rgba(0,255,255,0.2);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+    }
+
+    .tool-card {
+      background: rgba(10,10,30,0.8);
+      border: 1px solid #00ffff;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: 0.3s;
+      box-shadow: 0 0 10px rgba(0,255,255,0.2);
+    }
+    .tool-card:hover {
+      background: #00ffff;
+      color: #000;
+      transform: translateY(-5px);
+      box-shadow: 0 0 15px #00ffff;
+    }
+
+    .terminal {
+      background: rgba(0, 0, 30, 0.8);
+      padding: 15px;
+      height: 220px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+      margin-top: 15px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,255,255,0.3);
+    }
+
+    #matrix {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.25;
+    }
+
+    button {
+      background: #00ffff;
+      color: #000;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 0 10px #00ffff;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff00ff;
+      box-shadow: 0 0 15px #ff00ff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      background: rgba(10, 10, 30, 0.8);
+      border-top: 1px solid rgba(0,255,255,0.2);
+      color: #00ffff;
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="login-screen">
+    <h2 style="color:#00ffff;text-shadow:0 0 15px #00ffff;">Newton-Tech Access</h2>
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="checkPassword()">Access</button>
+    <p style="margin-top:10px;color:#ccc;">WhatsApp: +254700000000<br>Telegram: @newtontech</p>
+  </div>
+
+  <!-- MATRIX BG -->
+  <canvas id="matrix"></canvas>
+
+  <!-- HEADER -->
+  <header>
+    <h1>NEWTON-TECH DEV</h1>
+    <nav>
+      <a href="#tools">Hack Tools</a>
+      <a href="#music">Music</a>
+      <a href="#numbers">Temp Numbers</a>
+      <a href="#unban">Unban</a>
+      <a href="#coding">Coding</a>
+      <a href="#logo">Logo</a>
+    </nav>
+  </header>
+
+  <!-- HACK TOOLS -->
+  <section id="tools">
+    <h2>Hack Tools (Simulation)</h2>
+    <div class="tools-grid">
+      <div class="tool-card" onclick="runHackTool('IP Tracker')">IP Tracker</div>
+      <div class="tool-card" onclick="runHackTool('WiFi Cracker')">WiFi Cracker</div>
+      <div class="tool-card" onclick="runHackTool('Keylogger')">Keylogger</div>
+      <div class="tool-card" onclick="runHackTool('DDoS Tester')">DDoS Tester</div>
+      <div class="tool-card" onclick="runHackTool('Ransom Sim')">Ransom Sim</div>
+    </div>
+    <div class="terminal" id="terminal"></div>
+  </section>
+
+  <!-- MUSIC -->
+  <section id="music">
+    <h2>Music Player</h2>
+    <p id="current-track">No track playing...</p>
+    <button onclick="playMusic()">Play</button>
+    <button onclick="pauseMusic()">Pause</button>
+    <button onclick="nextTrack()">Next</button>
+  </section>
+
+  <!-- TEMP NUMBERS -->
+  <section id="numbers">
+    <h2>Temporary Numbers</h2>
+    <div class="tools-grid">
+      <div class="tool-card" onclick="generateNumber('Kenya')">Kenya</div>
+      <div class="tool-card" onclick="generateNumber('USA')">USA</div>
+      <div class="tool-card" onclick="generateNumber('UK')">UK</div>
+    </div>
+    <p id="generated-number"></p>
+  </section>
+
+  <!-- UNBAN TOOL -->
+  <section id="unban">
+    <h2>Unban Tool</h2>
+    <input type="text" id="username" placeholder="Enter username">
+    <button onclick="attemptUnban()">Attempt Unban</button>
+    <p id="unban-status"></p>
+  </section>
+
+  <!-- CODING -->
+  <section id="coding">
+    <h2>Coding Editor</h2>
+    <textarea id="code-editor" rows="6" style="width:100%;background:#010;color:#00ffff;border-radius:8px;border:1px solid #00ffff;"></textarea><br>
+    <button onclick="runCode()">Run</button>
+    <button onclick="saveCode()">Save</button>
+    <div class="terminal" id="code-output"></div>
+  </section>
+
+  <!-- LOGO MAKER -->
+  <section id="logo">
+    <h2>Logo Maker</h2>
+    <input type="text" id="logo-text" placeholder="Enter logo text">
+    <select id="logo-style">
+      <option value="cyan">Cyan Neon</option>
+      <option value="magenta">Magenta Glow</option>
+      <option value="blue">Blue Ice</option>
+    </select>
+    <button onclick="generateLogo()">Generate Logo</button>
+    <div id="logo-display" style="margin-top:15px;"></div>
+  </section>
+
+  <footer>
+    © 2025 Newton-Tech. All rights reserved.
+  </footer>
+
+  <script>
+    function checkPassword() {
+      const pass = document.getElementById('password').value;
+      if (pass === 'newtontech') {
+        document.getElementById('login-screen').style.display = 'none';
+      } else {
+        alert('Access Denied!');
+      }
+    }
+
+    function runHackTool(toolName) {
+      const terminal = document.getElementById('terminal');
+      terminal.innerHTML += `[${new Date().toLocaleTimeString()}] Running ${toolName}...<br>`;
+      setTimeout(() => {
+        terminal.innerHTML += `> ${toolName} simulation complete.<br>`;
+        terminal.scrollTop = terminal.scrollHeight;
+      }, 1000);
+    }
+
+    const tracks = ['Matrix Tune', 'Digital Dreams', 'Neon Code'];
+    let current = 0;
+    function playMusic() {
+      document.getElementById('current-track').textContent = `Playing: ${tracks[current]}`;
+    }
+    function pauseMusic() {
+      document.getElementById('current-track').textContent = `Paused: ${tracks[current]}`;
+    }
+    function nextTrack() {
+      current = (current + 1) % tracks.length;
+      playMusic();
+    }
+
+    function generateNumber(country) {
+      const num = Math.floor(Math.random() * 900000000 + 100000000);
+      document.getElementById('generated-number').textContent =
+        `${country} Temp Number: +${num}`;
+    }
+
+    function attemptUnban() {
+      const user = document.getElementById('username').value;
+      const status = document.getElementById('unban-status');
+      if (user.trim() === '') {
+        alert('Enter a username');
+        return;
+      }
+      status.textContent = 'Attempting unban...';
+      setTimeout(() => {
+        status.textContent = `${user} successfully unbanned (simulation).`;
+      }, 1500);
+    }
+
+    function runCode() {
+      const code = document.getElementById('code-editor').value;
+      document.getElementById('code-output').innerHTML = code || 'No code entered.';
+    }
+    function saveCode() {
+      alert('Code saved (simulation).');
+    }
+
+    function generateLogo() {
+      const text = document.getElementById('logo-text').value;
+      const style = document.getElementById('logo-style').value;
+      const out = document.getElementById('logo-display');
+      let color;
+      if (style === 'cyan') color = '#00ffff';
+      if (style === 'magenta') color = '#ff00ff';
+      if (style === 'blue') color = '#00aaff';
+      out.innerHTML = `<h2 style="color:${color};text-shadow:0 0 20px ${color};font-size:2rem;">${text}</h2>`;
+    }
+
+    /* MATRIX ANIMATION */
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const chars = "01";
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(0,0,0,0.1)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#00ffff";
+      ctx.font = fontSize + "px monospace";
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars.charAt(Math.floor(Math.random() * chars.length));
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    setInterval(drawMatrix, 35);
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
